@@ -1,0 +1,23 @@
+<div class="container">
+  <h1>Vits.me Rails Demo</h1>
+
+  <% if logged_in? %>
+    <div class="card">
+      <h2>Welcome, <%= current_person.name || "Person" %>!</h2>
+      <dl>
+        <dt>Solid ID</dt>
+        <dd><code><%= current_person.solid %></code></dd>
+        <% if current_person.name %>
+          <dt>Name</dt>
+          <dd><%= current_person.name %></dd>
+        <% end %>
+      </dl>
+      <%= button_to "Sign out", logout_path, method: :delete %>
+    </div>
+  <% else %>
+    <div class="card">
+      <p>Authenticate with your <strong>vits.me</strong> digital identity using OpenID Connect.</p>
+      <%= button_to "Sign in with Vits.me", "/auth/vitsme", method: :post, data: { turbo: false } %>
+    </div>
+  <% end %>
+</div>
